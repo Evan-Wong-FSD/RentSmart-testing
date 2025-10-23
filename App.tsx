@@ -1,20 +1,29 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import * as eva from '@eva-design/eva';
+import { ApplicationProvider } from '@ui-kitten/components';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { NavigationContainer } from "@react-navigation/native";
+import Login from 'pages/Login'
+import GooglePlayStoreWebPage from 'pages/Webpage'
+export default function App(props) {
+  const Stack = createNativeStackNavigator();
 
-export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <ApplicationProvider  {...eva} theme={eva.light}>
+      <StatusBar />
+
+      <NavigationContainer>
+        <Stack.Navigator id={undefined} screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="Login">
+            {(props) => (
+              <Login navigation={props.navigation} />
+            )}
+          </Stack.Screen>
+          <Stack.Screen
+            name="webpage" component={GooglePlayStoreWebPage}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </ApplicationProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
